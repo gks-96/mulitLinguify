@@ -13,9 +13,10 @@ import java.util.Properties;
 
 /**
  * Loads the service-account key named by spring.cloud.gcp.credentials.location.
- * GOOGLE_APPLICATION_CREDENTIALS wins when it is set. Client.create() is not
- * used, because that falls through to the revoked user login in Application
- * Default Credentials.
+ * GOOGLE_APPLICATION_CREDENTIALS wins when it is set. When both are empty,
+ * Application Default Credentials supply the Cloud Run runtime service account.
+ * A set path still wins, so a laptop does not use the user login in Application
+ * Default Credentials. Client.create() is not used.
  */
 public final class GcpCredentials {
 
@@ -45,7 +46,7 @@ public final class GcpCredentials {
             path = propertyPath();
         }
         if (path == null || path.isBlank()) {
-            throw new IOException("Google credentials path is not set. Add spring.cloud.gcp.credentials.location to config/local.properties");
+            return GoogleCredentials.getApplicationDefault().createScoped(List.of(CLOUD_PLATFORM));
         }
         try (InputStream in = new FileInputStream(path)) {
             return GoogleCredentials.fromStream(in).createScoped(List.of(CLOUD_PLATFORM));
