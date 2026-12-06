@@ -1,6 +1,6 @@
 package com.mulitLinguify.service.impl;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import com.google.cloud.vision.v1.*;
 import com.google.protobuf.ByteString;
 import com.mulitLinguify.controller.implementation.CharacterWriteRecognitionControllerImpl;
@@ -45,7 +45,7 @@ public class CharacterWriteRecognitionServiceImplTest {
         when(base64DecoderMock.stringDecoder(any())).thenReturn(null);
 
         // Execute
-        WriteResponseDTO responseDTO = service.writerecognize(requestDTO);
+        WriteResponseDTO responseDTO = service.writerecognize(requestDTO, "punjabi");
 
         // Verify
         assertNotNull(responseDTO);
@@ -57,7 +57,7 @@ public class CharacterWriteRecognitionServiceImplTest {
     @Test
     void testWriterecognizeWithValidInputTest() throws IOException {
         // Setup
-        ObjectMapper objectMapper = new ObjectMapper();
+        JsonMapper objectMapper = JsonMapper.builder().build();
         WriteRequestDTO requestDTO = objectMapper.readValue(new File("/Users/gurki/Documents/intellij-workspace/multiLinguify_Backend/src/main/resources/testData/SampleWriteRequestDTO.json"), WriteRequestDTO.class);
         System.out.println(requestDTO.toString());
 
@@ -81,7 +81,7 @@ public class CharacterWriteRecognitionServiceImplTest {
         when(imageAnnotatorClientMock.batchAnnotateImages(anyList())).thenReturn(mockBatchResponse);
 
         // Execute
-        WriteResponseDTO responseDTO = service.writerecognize(requestDTO);
+        WriteResponseDTO responseDTO = service.writerecognize(requestDTO, "punjabi");
 
         System.out.println(responseDTO);
 
