@@ -1,0 +1,21 @@
+{
+  "size": 128,
+  "inner": 96,
+  "alphaMin": 20,
+  "darknessMin": 25,
+  "minInkPixels": 8,
+  "padRatio": 0.12,
+  "minPad": 4,
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "inputName": "input",
+  "outputName": "logits"
+}

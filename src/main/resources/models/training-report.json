@@ -1,0 +1,20 @@
+[
+  {
+    "course": "english",
+    "valAccuracy": 0.9455128205128205,
+    "onnxDelta": 5.3882598876953125e-05,
+    "letters": 26
+  },
+  {
+    "course": "punjabi",
+    "valAccuracy": 1.0,
+    "onnxDelta": 9.930133819580078e-05,
+    "letters": 35
+  },
+  {
+    "course": "hindi",
+    "valAccuracy": 0.9745370370370371,
+    "onnxDelta": 5.710124969482422e-05,
+    "letters": 36
+  }
+]
