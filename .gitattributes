@@ -1,0 +1,2 @@
+*.onnx binary
+*.labels.txt text eol=lf
