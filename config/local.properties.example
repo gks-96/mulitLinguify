@@ -1,0 +1,1 @@
+spring.cloud.gcp.credentials.location=/absolute/path/to/multilinguify-sa.json

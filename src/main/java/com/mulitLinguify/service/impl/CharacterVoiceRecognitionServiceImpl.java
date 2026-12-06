@@ -7,6 +7,7 @@ import com.mulitLinguify.dto.SoundResponseDTO;
 import com.mulitLinguify.dto.WriteResponseDTO;
 import com.mulitLinguify.service.contracts.CharacterVoiceRecognitionService;
 import com.mulitLinguify.utilities.Base64Decoder;
+import com.mulitLinguify.utilities.GcpCredentials;
 import com.mulitLinguify.utilities.LanguageMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -100,7 +101,9 @@ public class CharacterVoiceRecognitionServiceImpl implements CharacterVoiceRecog
         {
             return new SoundResponseDTO("", 0.0d, "Image Sent is not base 64");
         }
-                 try (SpeechClient speechClient = SpeechClient.create())
+                 try (SpeechClient speechClient = SpeechClient.create(SpeechSettings.newBuilder()
+                         .setCredentialsProvider(GcpCredentials.provider())
+                         .build()))
                    {
 //                       System.out.println("client created succesfully" );
 //                       // The path to the audio file to transcribe
