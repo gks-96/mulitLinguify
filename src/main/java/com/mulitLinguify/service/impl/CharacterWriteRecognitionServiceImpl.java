@@ -8,6 +8,7 @@ import com.mulitLinguify.dto.WriteRequestDTO;
 import com.mulitLinguify.dto.WriteResponseDTO;
 import com.mulitLinguify.service.contracts.CharacterWriteRecognitionService;
 import com.mulitLinguify.utilities.Base64Decoder;
+import com.mulitLinguify.utilities.GcpCredentials;
 import com.mulitLinguify.utilities.LanguageMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -167,7 +168,10 @@ public class CharacterWriteRecognitionServiceImpl implements CharacterWriteRecog
         // Initialize client that will be used to send requests. This client only needs to be created
                 // once, and can be reused for multiple requests. After completing all of your requests, call
                 // the "close" method on the client to safely clean up any remaining background resources.
-                try (ImageAnnotatorClient client = ImageAnnotatorClient.create()) {
+                ImageAnnotatorSettings settings = ImageAnnotatorSettings.newBuilder()
+                        .setCredentialsProvider(GcpCredentials.provider())
+                        .build();
+                try (ImageAnnotatorClient client = ImageAnnotatorClient.create(settings)) {
                     BatchAnnotateImagesResponse response = client.batchAnnotateImages(requests);
                     List<AnnotateImageResponse> responses = response.getResponsesList();
                     client.close();

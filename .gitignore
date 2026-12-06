@@ -33,3 +33,6 @@ build/
 .vscode/
 testCoverageReport/
 *.png
+
+# Local machine settings, including the Google credentials path
+config/local.properties
