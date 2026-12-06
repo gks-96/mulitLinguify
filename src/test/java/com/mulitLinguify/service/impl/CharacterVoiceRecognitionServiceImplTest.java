@@ -14,6 +14,7 @@ import org.mockito.Mockito;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.Arrays;
 import java.util.Base64;
 import java.util.List;
 
@@ -98,6 +99,27 @@ public class CharacterVoiceRecognitionServiceImplTest {
         assertEquals("", responseDTO.getCharacter());
         assertEquals(0.0d, responseDTO.getPercentageAccuracy());
         assertEquals("Image Sent is not base 64", responseDTO.getError());
+    }
+
+    @Test
+    void testTranscriptMatchesSpokenForms() {
+        assertEquals(true, CharacterVoiceRecognitionServiceImpl.transcriptMatches(
+                "ay", "A", Arrays.asList("ay", "a")));
+        assertEquals(false, CharacterVoiceRecognitionServiceImpl.transcriptMatches(
+                "bee", "A", Arrays.asList("ay", "a")));
+        assertEquals(true, CharacterVoiceRecognitionServiceImpl.transcriptMatches(
+                "double you", "W", Arrays.asList("double you")));
+        assertEquals(true, CharacterVoiceRecognitionServiceImpl.transcriptMatches(
+                "का.", "क", Arrays.asList("का", "क")));
+        assertEquals(true, CharacterVoiceRecognitionServiceImpl.transcriptMatches(
+                "ਕੱਕਾ", "ਕ", Arrays.asList("ਕੱਕਾ", "ਕ")));
+        assertEquals("latest_short", CharacterVoiceRecognitionServiceImpl.speechModel("en-US"));
+        assertEquals("latest_short", CharacterVoiceRecognitionServiceImpl.speechModel("hi-IN"));
+        assertEquals("default", CharacterVoiceRecognitionServiceImpl.speechModel("pa-Guru-IN"));
+        assertEquals(16000, CharacterVoiceRecognitionServiceImpl.sampleRate(
+                RecognitionConfig.AudioEncoding.AMR_WB, 44100));
+        assertEquals(1, CharacterVoiceRecognitionServiceImpl.channelCount(
+                RecognitionConfig.AudioEncoding.AMR_WB, 2));
     }
 
 

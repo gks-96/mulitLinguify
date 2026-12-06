@@ -47,7 +47,7 @@ public class CharacterVoiceRecognitionControllerImpl implements CharacterVoiceRe
 
 //        System.out.println("result is + + " + result.getPercentageAccuracy());
 
-                if ( !result.getError().equals(""))
+                if ( result.getError() != null && !result.getError().isEmpty())
                 {
                     return new ResponseEntity<>(result,
                                                 HttpStatusCode.valueOf(400));
