@@ -3,6 +3,7 @@ package com.mulitLinguify.controller;
 import com.mulitLinguify.controller.implementation.CharacterWriteRecognitionControllerImpl;
 import com.mulitLinguify.dto.*;
 import com.mulitLinguify.service.contracts.CharacterWriteRecognitionService;
+import com.mulitLinguify.storage.DrawingArchive;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,6 +31,9 @@ public class CharacterWriteControllerImplTest {
 
     @MockitoBean
     private CharacterWriteRecognitionService<WriteResponseDTO, WriteRequestDTO> characterWriteRecognitionService;
+
+    @MockitoBean
+    private DrawingArchive drawingArchive;
 
     private JsonMapper objectMapper;
 
