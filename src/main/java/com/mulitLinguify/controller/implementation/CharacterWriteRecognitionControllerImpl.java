@@ -6,6 +6,7 @@ import com.mulitLinguify.controller.contracts.CharacterWriteRecognitionControlle
 import com.mulitLinguify.dto.WriteRequestDTO;
 import com.mulitLinguify.dto.WriteResponseDTO;
 import com.mulitLinguify.service.contracts.CharacterWriteRecognitionService;
+import com.mulitLinguify.storage.DrawingArchive;
 //import com.pl.service.impl.DetectText;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatusCode;
@@ -18,6 +19,9 @@ public class CharacterWriteRecognitionControllerImpl implements CharacterWriteRe
 
     @Autowired
     CharacterWriteRecognitionService<WriteResponseDTO,WriteRequestDTO> characterWriteService;
+
+    @Autowired
+    DrawingArchive drawingArchive;
 
 
 
@@ -40,6 +44,7 @@ public class CharacterWriteRecognitionControllerImpl implements CharacterWriteRe
     public ResponseEntity<WriteResponseDTO> writeController(@PathVariable String lang,@RequestBody  WriteRequestDTO writeRequestDTO) {
 
 //        System.out.println("inside controller ");
+        drawingArchive.store(lang, writeRequestDTO);
         WriteResponseDTO res = null ;
                 try {
                      res  = characterWriteService.writerecognize(writeRequestDTO,lang);
