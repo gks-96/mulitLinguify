@@ -90,6 +90,7 @@ def list_local(root, course, writers):
         return drawings
     for path in sorted(base.rglob("*.png")):
         parts = path.relative_to(base).parts
+        # Freehand is writer/letter/file. A trace folder makes a longer path and stays out.
         if len(parts) != 3:
             continue
         writer, code, filename = parts
@@ -118,6 +119,7 @@ def list_drawings(bucket_name, course, writers):
         if not blob.name.endswith(".png"):
             continue
         parts = blob.name.split("/")
+        # Freehand is course/writer/letter/file. Traced objects have a trace folder and stay out.
         if len(parts) != 4:
             continue
         _, writer, code, filename = parts

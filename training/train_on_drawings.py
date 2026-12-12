@@ -44,6 +44,9 @@ def load_split(writer, labels):
     skipped = []
     folder = DRAWINGS / writer
     for path in sorted(folder.rglob("*.png")):
+        # Freehand pictures are writer/<letter>/. Traced pictures are writer/trace/<letter>/.
+        if path.parent.parent != folder:
+            continue
         code = path.parent.name
         letter = unicodedata.normalize("NFC", "".join(chr(int(part, 16)) for part in code.split("-")))
         letter = "".join(letter.split())

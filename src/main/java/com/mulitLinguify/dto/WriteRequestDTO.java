@@ -16,6 +16,8 @@ public class WriteRequestDTO {
 
     private String writer;
 
+    private String mode;
+
     public WriteRequestDTO(String correctImage , String drawnImage) {
         this.correctImage = correctImage;
         this.drawnImage = drawnImage;

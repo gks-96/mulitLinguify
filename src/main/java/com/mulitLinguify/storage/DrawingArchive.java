@@ -64,13 +64,15 @@ public class DrawingArchive {
         try {
             Instant submittedAt = Instant.now();
             String id = UUID.randomUUID().toString().substring(0, 8);
-            String name = objectName(courseId, writer, letter, submittedAt, id);
+            String mode = drawingMode(request.getMode());
+            String name = objectName(courseId, writer, letter, submittedAt, id, mode);
             BlobInfo info = BlobInfo.newBuilder(BlobId.of(bucket, name))
                     .setContentType("image/png")
                     .setMetadata(Map.of(
                             "writer", writer,
                             "course", courseId,
                             "letter", letter,
+                            "mode", mode,
                             "submittedAt", submittedAt.toString()))
                     .build();
             client().create(info, image.toByteArray());
@@ -80,11 +82,19 @@ public class DrawingArchive {
         }
     }
 
-    static String objectName(String course, String writer, String letter, Instant submittedAt, String id) {
+    static String objectName(String course, String writer, String letter, Instant submittedAt, String id, String mode) {
         String code = letter.codePoints()
                 .mapToObj(cp -> String.format("%04X", cp))
                 .collect(Collectors.joining("-"));
-        return course + "/" + writer + "/" + code + "/" + STAMP.format(submittedAt) + "-" + id + ".png";
+        String place = "trace".equals(mode) ? writer + "/trace" : writer;
+        return course + "/" + place + "/" + code + "/" + STAMP.format(submittedAt) + "-" + id + ".png";
+    }
+
+    static String drawingMode(String raw) {
+        if (raw != null && "trace".equalsIgnoreCase(raw.trim())) {
+            return "trace";
+        }
+        return "freehand";
     }
 
     static String writerId(String raw) {

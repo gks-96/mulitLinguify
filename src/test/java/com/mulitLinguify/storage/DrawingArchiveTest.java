@@ -15,9 +15,26 @@ class DrawingArchiveTest {
                 "rds",
                 "ਕ",
                 Instant.parse("2026-12-11T03:30:00Z"),
-                "ab12");
+                "ab12",
+                "freehand");
 
         assertEquals("punjabi/rds/0A15/20261211T033000Z-ab12.png", name);
+    }
+
+    @Test
+    void traceDrawingsUseASeparateFolder() {
+        String name = DrawingArchive.objectName(
+                "punjabi",
+                "rds",
+                "ਕ",
+                Instant.parse("2026-12-11T03:30:00Z"),
+                "ab12",
+                "trace");
+
+        assertEquals("punjabi/rds/trace/0A15/20261211T033000Z-ab12.png", name);
+        assertEquals("freehand", DrawingArchive.drawingMode(null));
+        assertEquals("freehand", DrawingArchive.drawingMode(" Freehand "));
+        assertEquals("trace", DrawingArchive.drawingMode(" Trace "));
     }
 
     @Test
