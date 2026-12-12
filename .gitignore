@@ -36,3 +36,6 @@ testCoverageReport/
 
 # Local machine settings, including the Google credentials path
 config/local.properties
+
+# Downloaded drawings and saved Cloud Vision / Tesseract replies
+training/results/
