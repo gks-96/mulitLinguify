@@ -39,3 +39,6 @@ config/local.properties
 
 # Downloaded drawings and saved Cloud Vision / Tesseract replies
 training/results/
+
+# Local PyTorch checkpoint. The ONNX file is the model that gets scored.
+training/models/trained-on-drawings/*.pt
